@@ -1,0 +1,86 @@
+[
+  {
+    "verificacao": "IHM lê o processo com certificado, usuário e senha",
+    "passou": true,
+    "detalhe": "{\"SP_Temp\": 22.0, \"SP_Pressao\": 15.0, \"PV_Temp\": 22.0, \"PV_Pressao\": 15.0, \"Ventilador\": 50.0, \"Resfriamento\": 50.0}"
+  },
+  {
+    "verificacao": "IHM muda o setpoint com certificado, usuário e senha",
+    "passou": true,
+    "detalhe": "SP_Temp de 22.0 para 23.0"
+  },
+  {
+    "verificacao": "Visitante consegue ler",
+    "passou": true,
+    "detalhe": "{\"SP_Temp\": 22.0, \"SP_Pressao\": 15.0, \"PV_Temp\": 22.2, \"PV_Pressao\": 15.0, \"Ventilador\": 50.0, \"Resfriamento\": 54.0}"
+  },
+  {
+    "verificacao": "Conexão sem criptografia é recusada",
+    "passou": true,
+    "detalhe": "recusado (UaError)"
+  },
+  {
+    "verificacao": "Acesso anônimo é recusado",
+    "passou": true,
+    "detalhe": "recusado (BadUserAccessDenied)"
+  },
+  {
+    "verificacao": "Senha errada é recusada",
+    "passou": true,
+    "detalhe": "recusado (BadUserAccessDenied)"
+  },
+  {
+    "observacao": "Senha certa com certificado não cadastrado",
+    "detalhe": "aceito"
+  },
+  {
+    "verificacao": "Visitante não altera setpoint",
+    "passou": true,
+    "detalhe": "recusado (BadInternalError)"
+  },
+  {
+    "verificacao": "Operador não altera valor medido",
+    "passou": true,
+    "detalhe": "recusado (BadInternalError)"
+  },
+  {
+    "verificacao": "Z4 não alcança o protocolo do CLP",
+    "passou": true,
+    "detalhe": "sem conexão (TimeoutError)"
+  },
+  {
+    "verificacao": "Z4 não alcança a programação do CLP",
+    "passou": true,
+    "detalhe": "sem conexão (TimeoutError)"
+  },
+  {
+    "verificacao": "Z3 não alcança o CLP fora da manutenção",
+    "passou": true,
+    "detalhe": "sem conexão (TimeoutError)"
+  },
+  {
+    "verificacao": "Z2 não alcança a porta do outro protocolo",
+    "passou": true,
+    "detalhe": "sem conexão (TimeoutError)"
+  },
+  {
+    "verificacao": "Z4 consulta o relatório do histórico",
+    "passou": true,
+    "detalhe": "52 amostras"
+  },
+  {
+    "verificacao": "Relatório é somente leitura",
+    "passou": true,
+    "detalhe": "POST recusado com 501"
+  },
+  {
+    "verificacao": "Canal seguro usa Basic256Sha256",
+    "passou": true,
+    "detalhe": "políticas vistas: Basic256Sha256, None (None é a tentativa sem criptografia, que foi recusada)"
+  },
+  {
+    "verificacao": "Captura não revela variável, usuário nem senha",
+    "passou": true,
+    "detalhe": "em claro: nada disso; aparecem o endereço do servidor e os certificados"
+  }
+]

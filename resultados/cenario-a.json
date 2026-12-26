@@ -1,0 +1,52 @@
+[
+  {
+    "verificacao": "IHM lê o processo sem nenhuma credencial",
+    "passou": true,
+    "detalhe": "{\"SP_Temp\": 22.0, \"SP_Pressao\": 15.0, \"PV_Temp\": 22.0, \"PV_Pressao\": 15.0, \"Ventilador\": 50.0, \"Resfriamento\": 50.0}"
+  },
+  {
+    "verificacao": "IHM muda o setpoint sem nenhuma credencial",
+    "passou": true,
+    "detalhe": "SP_Temp de 22.0 para 23.0"
+  },
+  {
+    "verificacao": "Z4 não alcança o protocolo do CLP",
+    "passou": true,
+    "detalhe": "sem conexão (TimeoutError)"
+  },
+  {
+    "verificacao": "Z4 não alcança a programação do CLP",
+    "passou": true,
+    "detalhe": "sem conexão (TimeoutError)"
+  },
+  {
+    "verificacao": "Z3 não alcança o CLP fora da manutenção",
+    "passou": true,
+    "detalhe": "sem conexão (TimeoutError)"
+  },
+  {
+    "verificacao": "Z2 não alcança a porta do outro protocolo",
+    "passou": true,
+    "detalhe": "sem conexão (TimeoutError)"
+  },
+  {
+    "verificacao": "Z4 consulta o relatório do histórico",
+    "passou": true,
+    "detalhe": "24 amostras"
+  },
+  {
+    "verificacao": "Relatório é somente leitura",
+    "passou": true,
+    "detalhe": "POST recusado com 501"
+  },
+  {
+    "verificacao": "Captura mostra as escritas de setpoint em claro",
+    "passou": true,
+    "detalhe": "registrador 0 = 230"
+  },
+  {
+    "verificacao": "Captura mostra os valores lidos em claro",
+    "passou": true,
+    "detalhe": "4 respostas legíveis; a primeira traz 220,150,220,150,50,50"
+  }
+]

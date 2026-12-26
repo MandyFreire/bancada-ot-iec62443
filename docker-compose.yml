@@ -1,0 +1,104 @@
+# Quatro zonas, cada uma em sua rede. O firewall é o único ponto entre elas
+# e também o gateway padrão de todos, então nada sai da bancada sem passar por ele.
+name: bancada-ot
+
+x-rota: &rota
+  image: nicolaka/netshoot:latest
+  cap_add: [NET_ADMIN]
+  restart: "no"
+
+x-python: &python
+  build:
+    context: ferramentas
+    args:
+      BASE: ${BASE_PYTHON:-python:3.13-slim}
+  image: bancada-ot-ferramentas
+  init: true
+
+services:
+  firewall:
+    image: nicolaka/netshoot:latest
+    cap_add: [NET_ADMIN, NET_RAW]
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    volumes:
+      - ./firewall:/firewall:ro
+      - ./capturas:/capturas
+    command: ["sh", "/firewall/iniciar.sh"]
+    init: true
+    networks:
+      controle: { ipv4_address: 10.62.1.2 }
+      supervisao: { ipv4_address: 10.62.2.2 }
+      engenharia: { ipv4_address: 10.62.3.2 }
+      corporativa: { ipv4_address: 10.62.4.2 }
+
+  # Z1 Controle
+  clp:
+    image: ${CLP_IMAGE:-ghcr.io/autonomy-logic/openplc-runtime:latest}
+    cap_add: [SYS_NICE, SYS_RESOURCE]
+    networks:
+      controle: { ipv4_address: 10.62.1.10 }
+  rota-clp:
+    <<: *rota
+    network_mode: "service:clp"
+    command: ip route replace default via 10.62.1.2
+
+  # Z2 Supervisão: IHM e histórico
+  ihm:
+    <<: *python
+    command: python ihm.py servir
+    volumes:
+      - ./segredos/ihm:/segredos:ro
+    networks:
+      supervisao: { ipv4_address: 10.62.2.10 }
+  rota-ihm:
+    <<: *rota
+    network_mode: "service:ihm"
+    command: ip route replace default via 10.62.2.2
+
+  # Z3 Engenharia
+  engenharia:
+    <<: *python
+    command: sleep infinity
+    volumes:
+      - ./clp/programa:/programa:ro
+      - ./segredos:/segredos
+    networks:
+      engenharia: { ipv4_address: 10.62.3.10 }
+  rota-engenharia:
+    <<: *rota
+    network_mode: "service:engenharia"
+    command: ip route replace default via 10.62.3.2
+
+  # Z4 Corporativa
+  corporativo:
+    <<: *python
+    command: sleep infinity
+    networks:
+      corporativa: { ipv4_address: 10.62.4.10 }
+  rota-corporativo:
+    <<: *rota
+    network_mode: "service:corporativo"
+    command: ip route replace default via 10.62.4.2
+
+# O Docker descarta, no host, pacotes que chegam a um contêiner por uma rede que não é a dele.
+# Aqui esse roteamento é justamente o papel do firewall, então a trava é desligada.
+# Nenhuma porta é publicada no computador.
+x-rede: &rede
+  driver: bridge
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+
+networks:
+  controle:
+    <<: *rede
+    ipam: { config: [{ subnet: 10.62.1.0/24, gateway: 10.62.1.254 }] }
+  supervisao:
+    <<: *rede
+    ipam: { config: [{ subnet: 10.62.2.0/24, gateway: 10.62.2.254 }] }
+  engenharia:
+    <<: *rede
+    ipam: { config: [{ subnet: 10.62.3.0/24, gateway: 10.62.3.254 }] }
+  corporativa:
+    <<: *rede
+    ipam: { config: [{ subnet: 10.62.4.0/24, gateway: 10.62.4.254 }] }
