@@ -1,5 +1,7 @@
 # Bancada OT com IEC 62443: Modbus TCP e OPC UA lado a lado
 
+[![Verificar bancada](https://github.com/MandyFreire/bancada-ot-iec62443/actions/workflows/verificar.yml/badge.svg)](https://github.com/MandyFreire/bancada-ot-iec62443/actions/workflows/verificar.yml)
+
 Bancada de segurança industrial toda em software. Um CLP virtual controla a temperatura e a pressão diferencial de uma sala, como em um data center ou em uma sala limpa. O mesmo processo é operado primeiro por Modbus TCP e depois por OPC UA com segurança ativada, e o tráfego dos dois casos fica gravado para abrir no Wireshark.
 
 A pergunta que a bancada responde: **o que muda para quem protege a planta quando se troca o protocolo, e o que continua dependendo da rede?**
@@ -107,8 +109,8 @@ Senhas, chave e certificado são gerados na primeira execução, em `segredos/`,
 ## O que foi testado e o que ficou de fora
 
 **Testado**
-- Os dois cenários completos, a partir de uma cópia limpa, em Linux com Docker 29.
-- O OpenPLC Runtime foi construído a partir do código-fonte, commit `fe0ccce`. O `docker-compose.yml` usa a imagem oficial `latest`, que não foi testada aqui. Para usar outra, defina a variável `CLP_IMAGE`.
+- Os dois cenários completos, a partir de uma cópia limpa, em Linux com Docker 29 e a imagem oficial do OpenPLC Runtime 4.4.1. O GitHub Actions repete essas verificações a cada mudança.
+- As capturas e os resultados desta pasta vêm de uma execução anterior, com o OpenPLC construído do código-fonte, commit `fe0ccce`. Para usar outra imagem, defina a variável `CLP_IMAGE`.
 
 **Fora do escopo**
 - Scripts de ataque, falsificação de endereço e alteração de mensagens no caminho. As verificações usam apenas clientes comuns com credencial certa, errada ou ausente.

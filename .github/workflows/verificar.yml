@@ -14,14 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Rodar os dois cenários
         run: python3 bancada.py tudo
       - name: Versões usadas
         if: always()
         run: |
           docker version --format '{{.Server.Version}}'
-          docker image inspect ghcr.io/autonomy-logic/openplc-runtime:latest --format '{{index .RepoDigests 0}}'
+          docker compose images clp
           docker compose exec -T clp cat VERSION || true
       - name: Registro do CLP em caso de falha
         if: failure()
