@@ -1,5 +1,7 @@
 # Bancada OT com IEC 62443: Modbus TCP e OPC UA lado a lado
 
+**Primeira vez por aqui?** Comece pelo [COMECE_AQUI.md](COMECE_AQUI.md). Em 10 minutos, só com o Wireshark, você vê a diferença entre um comando legível na rede e um cifrado.
+
 [![Verificar bancada](https://github.com/MandyFreire/bancada-ot-iec62443/actions/workflows/verificar.yml/badge.svg)](https://github.com/MandyFreire/bancada-ot-iec62443/actions/workflows/verificar.yml)
 
 Bancada de segurança industrial toda em software. Um CLP virtual controla a temperatura e a pressão diferencial de uma sala, como em um data center ou em uma sala limpa. O mesmo processo é operado primeiro por Modbus TCP e depois por OPC UA com segurança ativada, e o tráfego dos dois casos fica gravado para abrir no Wireshark.
